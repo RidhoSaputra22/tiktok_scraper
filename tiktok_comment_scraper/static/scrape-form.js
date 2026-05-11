@@ -1,6 +1,6 @@
 import { startScrape } from "./api.js";
 
-export function initScrapeForm({ refreshAll, setStatus }) {
+export function initScrapeForm({ refreshAll, setStatus, onJobCreated }) {
   const form = document.querySelector("#scrape-form");
   if (!form) return;
 
@@ -15,6 +15,9 @@ export function initScrapeForm({ refreshAll, setStatus }) {
 
     try {
       const data = await startScrape(payload);
+      if (typeof onJobCreated === "function") {
+        onJobCreated(data);
+      }
       const duplicateText = data.duplicate_detected ? " Link sudah pernah dipakai." : "";
       setStatus(`Job ${data.id} masuk antrean.${duplicateText}`, "running");
       form.elements.url.value = "";

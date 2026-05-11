@@ -379,7 +379,7 @@ button:disabled {
 
 .job-list {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   max-height: 334px;
   overflow: auto;
 }
@@ -387,9 +387,9 @@ button:disabled {
 .job-item {
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 12px;
+  padding: 10px 11px;
   display: grid;
-  gap: 8px;
+  gap: 6px;
   background: var(--panel-soft);
 }
 
@@ -397,21 +397,119 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
+}
+
+.job-trailing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.job-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.job-state-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  flex-shrink: 0;
+}
+
+.job-state-dot.pending {
+  background: var(--amber);
+}
+
+.job-state-dot.running {
+  background: var(--accent);
+}
+
+.job-state-dot.completed {
+  background: #22c55e;
+}
+
+.job-state-dot.failed {
+  background: #ef4444;
 }
 
 .job-id {
   font-weight: 800;
+  font-size: 15px;
+  line-height: 1.2;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .job-meta {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   flex-wrap: wrap;
 }
 
-.job-url,
+.job-item .chip {
+  min-height: 26px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.job-retry {
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid #f7b4ab;
+  border-radius: 999px;
+  background: #fff2f0;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.job-retry:hover {
+  border-color: #f04438;
+  background: #ffe2df;
+}
+
+.job-retry:disabled {
+  opacity: 0.65;
+}
+
+.job-url {
+  font-size: 13px;
+  line-height: 1.3;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.job-message,
+.job-error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.job-message {
+  color: var(--muted);
+}
+
+.job-error {
+  color: #991b1b;
+}
+
 .file-name,
 .video-url {
   overflow-wrap: anywhere;
@@ -719,6 +817,61 @@ td.empty {
 .modal-primary {
   width: auto;
   min-width: 128px;
+}
+
+.retry-modal-backdrop {
+  z-index: 36;
+}
+
+.retry-modal {
+  width: min(520px, 100%);
+  border: 1px solid #ffd7d2;
+  border-radius: 12px;
+  background: #fff9f8;
+  box-shadow: 0 20px 58px rgba(15, 23, 42, 0.3);
+  padding: 18px;
+}
+
+.retry-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.retry-badge {
+  width: 34px;
+  min-height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fda29b;
+  background: #fee4e2;
+  color: #b42318;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.retry-message {
+  margin: 0;
+  color: #7a271a;
+  line-height: 1.5;
+}
+
+.retry-hint {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.retry-actions {
+  margin-top: 12px;
+}
+
+.retry-actions .ghost-button,
+.retry-actions .modal-primary {
+  min-height: 44px;
 }
 
 .copyright-link {

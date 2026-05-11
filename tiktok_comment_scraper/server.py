@@ -29,6 +29,7 @@ class ScrapeJob:
     created_at: str
     updated_at: str
     duplicate_detected: bool
+    request_payload: dict[str, Any] = field(default_factory=dict)
     progress_count: int = 0
     live_comments: list[dict[str, Any]] = field(default_factory=list)
     debug_events: list[dict[str, Any]] = field(default_factory=list)
@@ -174,15 +175,21 @@ def create_app(output_dir: str | Path = "output/videos") -> Flask:
 
             include_raw = _as_bool(payload.get("include_raw"))
             max_comments = _bounded_int(payload.get("max_comments"), default=100, minimum=1, maximum=10_000)
+            include_replies = _as_bool(payload.get("include_replies"))
+            headless = _as_bool(payload.get("headless"))
+            user_data_dir = str(payload.get("user_data_dir") or ".browser-data/tiktok")
+            manual_wait_seconds = _bounded_int(payload.get("manual_wait"), default=20, minimum=0, maximum=900)
+            idle_rounds = _bounded_int(payload.get("idle_rounds"), default=8, minimum=1, maximum=200)
+            locale = str(payload.get("locale") or "en-US")
             options = ScrapeOptions(
                 url=url,
                 max_comments=max_comments,
-                include_replies=_as_bool(payload.get("include_replies")),
-                headless=_as_bool(payload.get("headless")),
-                user_data_dir=str(payload.get("user_data_dir") or ".browser-data/tiktok"),
-                manual_wait_seconds=_bounded_int(payload.get("manual_wait"), default=20, minimum=0, maximum=900),
-                idle_rounds=_bounded_int(payload.get("idle_rounds"), default=8, minimum=1, maximum=200),
-                locale=str(payload.get("locale") or "en-US"),
+                include_replies=include_replies,
+                headless=headless,
+                user_data_dir=user_data_dir,
+                manual_wait_seconds=manual_wait_seconds,
+                idle_rounds=idle_rounds,
+                locale=locale,
                 include_raw=include_raw,
             )
         except Exception as exc:
@@ -201,6 +208,18 @@ def create_app(output_dir: str | Path = "output/videos") -> Flask:
             created_at=now,
             updated_at=now,
             duplicate_detected=duplicate_detected,
+            request_payload={
+                "url": url,
+                "format": output_format,
+                "max_comments": max_comments,
+                "manual_wait": manual_wait_seconds,
+                "idle_rounds": idle_rounds,
+                "locale": locale,
+                "user_data_dir": user_data_dir,
+                "include_replies": include_replies,
+                "include_raw": include_raw,
+                "headless": headless,
+            },
         )
         with jobs_lock:
             jobs[job_id] = job

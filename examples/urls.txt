@@ -1,0 +1,3 @@
+# Masukkan satu URL TikTok per baris.
+# Contoh:
+# https://www.tiktok.com/@username/video/1234567890123456789

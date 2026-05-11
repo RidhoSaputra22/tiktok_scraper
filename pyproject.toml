@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiktok-comment-scraper"
+version = "0.2.0"
+description = "Browser-based TikTok comment scraper for user-provided video URLs"
+requires-python = ">=3.10"
+dependencies = ["playwright>=1.44.0", "flask>=3.0.0", "openpyxl>=3.1.0"]
+
+[project.scripts]
+tiktok-comment-scraper = "tiktok_comment_scraper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tiktok_comment_scraper*"]
+
+[tool.setuptools.package-data]
+tiktok_comment_scraper = ["templates/*.html", "templates/components/*.html", "static/*.css", "static/*.js"]
+
+[tool.ruff]
+line-length = 110
+src = ["tiktok_comment_scraper", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

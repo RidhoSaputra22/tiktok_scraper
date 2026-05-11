@@ -1,0 +1,62 @@
+<div class="modal-backdrop" id="guide-modal" aria-hidden="true">
+  <section class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="guide-title">Cara Kerja Aplikasi</h2>
+      </div>
+      <button class="icon-button" id="guide-close" type="button" aria-label="Tutup guide">&times;</button>
+    </div>
+
+    <div class="guide-progress" id="guide-progress"></div>
+
+    <div class="guide-step active" data-guide-step="0">
+      <span class="guide-number">1</span>
+      <h3>Masukkan URL dan konfigurasi scrape</h3>
+      <p>Tempel link video TikTok, pilih batas komentar, format export, serta opsi replies/raw/headless bila dibutuhkan.</p>
+      <figure class="guide-media">
+        <img src="{{ url_for('guide_image', filename='guide_1.png') }}" alt="Contoh form konfigurasi scrape untuk mengisi URL TikTok." loading="lazy">
+      </figure>
+    </div>
+
+    <div class="guide-step" data-guide-step="1">
+      <span class="guide-number">2</span>
+      <h3>Browser Playwright membuka video</h3>
+      <p>Server memakai profil browser lokal. Jika TikTok meminta login, captcha, atau consent, gunakan manual wait untuk menyelesaikannya di browser yang terbuka.</p>
+      <figure class="guide-media">
+        <img src="{{ url_for('guide_image', filename='guide_2.png') }}" alt="Contoh challenge TikTok saat browser otomatis membuka video." loading="lazy">
+      </figure>
+    </div>
+
+    <div class="guide-step" data-guide-step="2">
+      <span class="guide-number">3</span>
+      <h3>Monitor live scrape</h3>
+      <p>Panel Monitor menampilkan job aktif dan progress. Live Comments menampilkan komentar baru, sementara Debug Info mencatat event browser, scroll, dan sumber data.</p>
+      <figure class="guide-media">
+        <img src="{{ url_for('guide_image', filename='guide_3.png') }}" alt="Panel live comments dan debug info saat proses scrape berjalan." loading="lazy">
+      </figure>
+    </div>
+
+    <div class="guide-step" data-guide-step="3">
+      <span class="guide-number">4</span>
+      <h3>Output disimpan per video</h3>
+      <p>Hasil disimpan di output/videos dengan metadata. Jika link yang sama dipakai lagi, output baru diberi timestamp agar file lama tetap aman.</p>
+      <figure class="guide-media">
+        <img src="{{ url_for('guide_image', filename='guide_4.png') }}" alt="Contoh daftar output per video setelah scrape selesai." loading="lazy">
+      </figure>
+    </div>
+
+    <div class="guide-step" data-guide-step="4">
+      <span class="guide-number">5</span>
+      <h3>Cari, download, dan restart</h3>
+      <p>Gunakan search untuk memfilter semua kolom output, unduh hasil/metadata, lalu mulai scrape baru jika diperlukan.</p>
+      <figure class="guide-media">
+        <img src="{{ url_for('guide_image', filename='guide_4.png') }}" alt="Bagian output dengan fitur search serta tombol download dan metadata." loading="lazy">
+      </figure>
+    </div>
+
+    <div class="modal-actions">
+      <button class="ghost-button" id="guide-prev" type="button">Sebelumnya</button>
+      <button class="primary modal-primary" id="guide-next" type="button">Berikutnya</button>
+    </div>
+  </section>
+</div>

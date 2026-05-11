@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.browser-data/
+# Generated scraper outputs (do not publish to GitHub)
+output/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.jsonl
+.pytest_cache/
+.ruff_cache/

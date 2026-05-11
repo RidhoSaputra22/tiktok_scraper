@@ -1,0 +1,59 @@
+<form id="scrape-form" class="panel control-panel">
+  <div class="panel-head">
+    <div>
+      <h2>Scrape Baru</h2>
+      <p>Konfigurasi</p>
+    </div>
+    <button class="ghost-button" id="refresh" type="button">Refresh</button>
+  </div>
+
+  <div class="field wide">
+    <label for="url">URL TikTok</label>
+    <input id="url" name="url" type="url" placeholder="https://www.tiktok.com/@user/video/123" required>
+  </div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="max-comments">Max komentar</label>
+      <input id="max-comments" name="max_comments" type="number" min="1" max="10000" value="100">
+    </div>
+
+    <div class="field">
+      <label for="format">Format export</label>
+      <select id="format" name="format">
+        <option value="csv">CSV</option>
+        <option value="xlsx">Excel XLSX</option>
+        <option value="json">JSON</option>
+        <option value="jsonl">JSONL</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="manual-wait">Manual wait</label>
+      <input id="manual-wait" name="manual_wait" type="number" min="0" max="900" value="20">
+    </div>
+
+    <div class="field">
+      <label for="idle-rounds">Idle rounds</label>
+      <input id="idle-rounds" name="idle_rounds" type="number" min="1" max="200" value="8">
+    </div>
+
+    <div class="field">
+      <label for="locale">Locale</label>
+      <input id="locale" name="locale" value="en-US">
+    </div>
+
+    <div class="field">
+      <label for="user-data-dir">Browser profile</label>
+      <input id="user-data-dir" name="user_data_dir" value=".browser-data/tiktok">
+    </div>
+  </div>
+
+  <div class="checks">
+    <label><input type="checkbox" name="include_replies"> Include replies</label>
+    <label><input type="checkbox" name="include_raw"> Include raw</label>
+    <label><input type="checkbox" name="headless"> Headless</label>
+  </div>
+
+  <button class="primary" type="submit">Mulai scrape</button>
+</form>

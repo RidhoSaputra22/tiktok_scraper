@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TikTok Comment Scraper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    {% include "components/header.html" %}
+
+    <main class="shell">
+      <section class="dashboard-grid">
+        {% include "components/scrape_form.html" %}
+        {% include "components/monitor.html" %}
+        {% include "components/live_comments.html" %}
+        {% include "components/debug_panel.html" %}
+      </section>
+
+      {% include "components/output_table.html" %}
+    </main>
+
+    <a class="copyright-link" href="https://github.com/RidhoSaputra22" target="_blank" rel="noopener noreferrer" aria-label="Buka project lainnya di GitHub">
+      <div class="copyright" data-tooltip="Lihat Project Lainnya">Copyright &copy; 2026 @r.saputra_. All rights reserved.</div>
+    </a>
+
+    {% include "components/guide_modal.html" %}
+
+    <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
